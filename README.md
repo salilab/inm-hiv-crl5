@@ -4,7 +4,7 @@ Data, analysis scripts, and deposited results for:
 
 > Kumar V, Palar A, Krogan NJ, Echeverria I, Sali A. Modeling networks of direct protein–protein contacts based on affinity purification–mass spectrometry data.
 
-INM reads AP-MS spectral counts and SAINT scores and samples networks of direct protein contacts. The modeling code is the companion repository [vipul2732/integrative_network_modeling](https://github.com/vipul2732/integrative_network_modeling). The copy of that code under `script/` in this repository is the snapshot that produced the deposited results. Use this snapshot to reproduce the paper. Use `vipul2732/integrative_network_modeling` to run INM on a new dataset. 
+INM reads AP-MS spectral counts and SAINT scores and samples networks of direct protein contacts. The modeling code is the companion repository [salilab/integrative_network_modeling](https://github.com/salilab/integrative_network_modeling). The copy of that code under `script/` in this repository is the snapshot that produced the deposited results. Use this snapshot to reproduce the paper. Use `salilab/integrative_network_modeling` to run INM on a new dataset. 
 
 
 ## Repository layout
