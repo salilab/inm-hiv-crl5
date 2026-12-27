@@ -21,6 +21,7 @@ INM reads AP-MS spectral counts and SAINT scores and samples networks of direct 
 | `post_sampling_analysis/base_models/` | Sampling precision, model precision, and main-cluster edge frequencies |
 | `wt_vif_comparison/` | Louvain community networks for Figure 5 and Figure S10 |
 | `Alphafold_multimer/` | AlphaFold 3 summary metrics for high- and low-probability pairs |
+| `dec_2026/` | December 2026 manuscript figures, Figure 1 through Figure S11, with the scripts and source tables used to draw them |
 | `database/corum_humanComplexes.tsv` | CORUM table used in the benchmarks |
 | `pdb/` | Direct-contact validation code and the deposited contact tables |
 
