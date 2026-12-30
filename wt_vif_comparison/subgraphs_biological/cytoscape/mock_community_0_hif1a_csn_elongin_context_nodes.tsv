@@ -1,20 +1,20 @@
 id	label	biological_group	louvain_comm	fill_color	border_color	degree	condition
-AMN1	AMN1	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-AMRA1	AMBRA1	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-APBP2	APPBP2	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-ASB9	ASB9	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-CDC73	CDC73	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
+AMN1	AMN1	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+AMRA1	AMBRA1	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+APBP2	APPBP2	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+ASB9	ASB9	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+CDC73	CDC73	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
 CSN3	COPS3	COP9 (CSN)	0	#A7F3D0	#059669	18	Mock
 CSN6	COPS6	COP9 (CSN)	0	#A7F3D0	#059669	18	Mock
 CSN7A	COPS7A	COP9 (CSN)	0	#A7F3D0	#059669	18	Mock
 CSN7B	COPS7B	COP9 (CSN)	0	#A7F3D0	#059669	18	Mock
 CSN8	COPS8	COP9 (CSN)	0	#A7F3D0	#059669	18	Mock
-CTR9	CTR9	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-CUL2	CUL2	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-ELOA1	ELOA	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
+CTR9	CTR9	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+CUL2	CUL2	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+ELOA1	ELOA	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
 ELOB	ELOB	Elongin B/C	0	#BFDBFE	#2563EB	18	Mock
 ELOC	ELOC	Elongin B/C	0	#BFDBFE	#2563EB	18	Mock
-FEM1B	FEM1B	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-FEM1C	FEM1C	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
-FSD1L	FSD1L	Other community 0 proteins	0	#F1F5F9	#94A3B8	18	Mock
+FEM1B	FEM1B	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+FEM1C	FEM1C	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
+FSD1L	FSD1L	Other Community 1 proteins	0	#F1F5F9	#94A3B8	18	Mock
 HIF1A	HIF1A	HIF1A	0	#FECACA	#DC2626	18	Mock
