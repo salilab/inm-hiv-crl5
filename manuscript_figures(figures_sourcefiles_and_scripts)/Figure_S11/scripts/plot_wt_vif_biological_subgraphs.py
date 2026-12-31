@@ -91,6 +91,10 @@ GROUP_COLORS_CSN: Dict[str, str] = {
     "COP9 (CSN)": "#A7F3D0",
     "CRL2 + elongin": "#BFDBFE",
     "DCAF11 / PDCD6IP": "#FDE68A",
+    "PDCD6IP": "#FDE68A",
+    "DCAF11": "#FDE68A",
+    "PDCD6IP": "#FDE68A",
+    "DCAF11": "#FDE68A",
     "Adaptor (SOCS/ASB/WSB)": "#E2E8F0",
     "PAF1 module": "#FED7AA",
     "Other": "#F1F5F9",
@@ -100,6 +104,10 @@ GROUP_BORDERS_CSN: Dict[str, str] = {
     "COP9 (CSN)": "#059669",
     "CRL2 + elongin": "#2563EB",
     "DCAF11 / PDCD6IP": "#CA8A04",
+    "PDCD6IP": "#CA8A04",
+    "DCAF11": "#CA8A04",
+    "PDCD6IP": "#CA8A04",
+    "DCAF11": "#CA8A04",
     "Adaptor (SOCS/ASB/WSB)": "#64748B",
     "PAF1 module": "#EA580C",
     "Other": "#94A3B8",
@@ -120,6 +128,10 @@ GROUP_ORDER_WT_VIF = [
 GROUP_ORDER_CSN = [
     "COP9 (CSN)",
     "CRL2 + elongin",
+    "PDCD6IP",
+    "DCAF11",
+    "PDCD6IP",
+    "DCAF11",
     "DCAF11 / PDCD6IP",
     "PAF1 module",
     "Adaptor (SOCS/ASB/WSB)",
@@ -206,8 +218,10 @@ def classify_biological_group(n: str) -> str:
         "RB40C",
     }:
         return "CRL5 / RBX / neddylation"
-    if u in {"DCA11", "PDC6I"}:
-        return "DCAF11 / PDCD6IP"
+    if u == "PDC6I":
+        return "PDCD6IP"
+    if u == "DCA11":
+        return "DCAF11"
     if u in {"PAF1", "CTR9", "LEO1", "WDR61"}:
         return "PAF1 module"
     if (
@@ -233,6 +247,10 @@ GROUP_COLORS_BIOLOGICAL: Dict[str, str] = {
     "CRL2 + elongin": "#BFDBFE",
     "CRL5 / RBX / neddylation": "#DDD6FE",
     "DCAF11 / PDCD6IP": "#FDE68A",
+    "PDCD6IP": "#FDE68A",
+    "DCAF11": "#FDE68A",
+    "PDCD6IP": "#FDE68A",
+    "DCAF11": "#FDE68A",
     "PAF1 module": "#FED7AA",
     "Adaptor (SOCS/ASB/WSB)": "#E2E8F0",
     "RBX1 / SUGT1 / LRR1": "#DDD6FE",
@@ -249,6 +267,10 @@ GROUP_BORDERS_BIOLOGICAL: Dict[str, str] = {
     "CRL2 + elongin": "#2563EB",
     "CRL5 / RBX / neddylation": "#7C3AED",
     "DCAF11 / PDCD6IP": "#CA8A04",
+    "PDCD6IP": "#CA8A04",
+    "DCAF11": "#CA8A04",
+    "PDCD6IP": "#CA8A04",
+    "DCAF11": "#CA8A04",
     "PAF1 module": "#EA580C",
     "Adaptor (SOCS/ASB/WSB)": "#64748B",
     "RBX1 / SUGT1 / LRR1": "#7C3AED",
@@ -266,6 +288,10 @@ GROUP_ORDER_BIOLOGICAL = [
     "COP9 (CSN)",
     "RBX1 / SUGT1 / LRR1",
     "PAF1 module",
+    "PDCD6IP",
+    "DCAF11",
+    "PDCD6IP",
+    "DCAF11",
     "DCAF11 / PDCD6IP",
     "Adaptor (SOCS/ASB/WSB)",
     "Other",
@@ -307,8 +333,10 @@ def classify_csn_layer(n: str) -> str:
         return "COP9 (CSN)"
     if u in {"CUL2", "ELOB", "ELOC"}:
         return "CRL2 + elongin"
-    if u in {"DCA11", "PDC6I"}:
-        return "DCAF11 / PDCD6IP"
+    if u == "PDC6I":
+        return "PDCD6IP"
+    if u == "DCA11":
+        return "DCAF11"
     if (
         u.startswith("SOCS")
         or u.startswith("ASB")
@@ -372,19 +400,19 @@ def community0_joined_group(n: str) -> str:
         return "HIF1A"
     group = classify_csn_layer(n)
     if group == "Other":
-        return "Other community 0 proteins"
+        return "Other Community 1 proteins"
     return group
 
 
 GROUP_COLORS_COMMUNITY0: Dict[str, str] = {
     **GROUP_COLORS_CSN,
     "HIF1A": "#FECACA",
-    "Other community 0 proteins": "#F1F5F9",
+    "Other Community 1 proteins": "#F1F5F9",
 }
 GROUP_BORDERS_COMMUNITY0: Dict[str, str] = {
     **GROUP_BORDERS_CSN,
     "HIF1A": "#DC2626",
-    "Other community 0 proteins": "#94A3B8",
+    "Other Community 1 proteins": "#94A3B8",
 }
 GROUP_ORDER_COMMUNITY0 = [
     "HIF1A",
@@ -392,7 +420,7 @@ GROUP_ORDER_COMMUNITY0 = [
     "CRL2 + elongin",
     "PAF1 module",
     "Adaptor (SOCS/ASB/WSB)",
-    "Other community 0 proteins",
+    "Other Community 1 proteins",
 ]
 
 
@@ -404,7 +432,7 @@ def hif_group(n: str) -> str:
         return "Elongin B/C"
     if u.startswith("CSN"):
         return "COP9 (CSN)"
-    return "Other community 0 proteins"
+    return "Other Community 1 proteins"
 
 
 def community_of_anchor(node_to_comm: Dict[str, int], anchor: str) -> Optional[Set[str]]:
@@ -1064,7 +1092,7 @@ def plot_mock_subgraphs(
             group_order=[g for g in GROUP_ORDER_WT_VIF if g != "Vif"],
         )
 
-    H_csn = induced_or_warn(G, WT_CSN_CUL2_CURATED)
+    H_csn = induced_or_warn(G, [n for n in WT_CSN_CUL2_CURATED if hif_comm_nodes is None or n in hif_comm_nodes])
     if H_csn.number_of_nodes() > 0:
         sub = (
             "Same Louvain community 0 as the HIF1A panel, drawn separately so the labels stay readable. "
@@ -1119,13 +1147,13 @@ def plot_mock_subgraphs(
             "HIF1A": "#FECACA",
             "Elongin B/C": "#BFDBFE",
             "COP9 (CSN)": "#A7F3D0",
-            "Other community 0 proteins": "#F1F5F9",
+            "Other Community 1 proteins": "#F1F5F9",
         }
         hb = {
             "HIF1A": "#DC2626",
             "Elongin B/C": "#2563EB",
             "COP9 (CSN)": "#059669",
-            "Other community 0 proteins": "#94A3B8",
+            "Other Community 1 proteins": "#94A3B8",
         }
         go(
             H_hif,
@@ -1135,7 +1163,7 @@ def plot_mock_subgraphs(
             node_group_fn=hif_group,
             group_colors=hc,
             group_borders=hb,
-            group_order=["HIF1A", "COP9 (CSN)", "Elongin B/C", "Other community 0 proteins"],
+            group_order=["HIF1A", "COP9 (CSN)", "Elongin B/C", "Other Community 1 proteins"],
             figsize=(12, 10),
         )
         if H_csn.number_of_nodes() > 0 and H_hif.number_of_nodes() > 0:
@@ -1179,16 +1207,18 @@ def main():
     vif_bin = ROOT / "post_sampling_analysis/base_models/cullin_vif_config_multi_seeds/main_cluster_network/main_cluster_binary_freq_ge_0p6.npy"
     wt_edges_tsv = ROOT / "post_sampling_analysis/base_models/cullin_wt_config_multi_seeds/main_cluster_network/main_cluster_edges.tsv"
     vif_edges_tsv = ROOT / "post_sampling_analysis/base_models/cullin_vif_config_multi_seeds/main_cluster_network/main_cluster_edges.tsv"
-    wt_md_p = default_model_data_pkl(ROOT / "results", "cullin_wt_config_multi_seeds")
-    vif_md_p = default_model_data_pkl(ROOT / "results", "cullin_vif_config_multi_seeds")
-
     wt_edge_attrs = load_edge_attributes(wt_edges_tsv)
     vif_edge_attrs = load_edge_attributes(vif_edges_tsv)
-
-    G_wt = build_graph_from_main_cluster_binary(wt_bin, load_model_data(wt_md_p))
-    G_vif = build_graph_from_main_cluster_binary(vif_bin, load_model_data(vif_md_p))
-    annotate_graph_edges(G_wt, wt_edge_attrs)
-    annotate_graph_edges(G_vif, vif_edge_attrs)
+    try:
+        wt_md_p = default_model_data_pkl(ROOT / "results", "cullin_wt_config_multi_seeds")
+        vif_md_p = default_model_data_pkl(ROOT / "results", "cullin_vif_config_multi_seeds")
+        G_wt = build_graph_from_main_cluster_binary(wt_bin, load_model_data(wt_md_p))
+        G_vif = build_graph_from_main_cluster_binary(vif_bin, load_model_data(vif_md_p))
+        annotate_graph_edges(G_wt, wt_edge_attrs)
+        annotate_graph_edges(G_vif, vif_edge_attrs)
+    except FileNotFoundError:
+        G_wt = build_graph_from_main_cluster_edges_tsv(wt_edges_tsv, 0.6)
+        G_vif = build_graph_from_main_cluster_edges_tsv(vif_edges_tsv, 0.6)
 
     dep_comm = load_communities_tsv(ROOT / "wt_vif_comparison/vif_dependent_communities.tsv")
     vif_comm = load_communities_tsv(ROOT / "wt_vif_comparison/vif_ko_communities.tsv")
@@ -1304,7 +1334,7 @@ def main():
         )
 
     go(
-        induced_or_warn(G_wt, WT_CSN_CUL2_CURATED),
+        induced_or_warn(G_wt, [n for n in WT_CSN_CUL2_CURATED if n in wt_c0]),
         community_stem("wt", wt_csn_id, "csn_cul2_elongin_layer"),
         f"WT — CSN · CRL2 · elongin · PAF1 / adaptors (curated; community {wt_csn_id})",
         f"Louvain community {wt_csn_id}, drawn on its own so the labels stay readable (full community = {len(wt_c0)} nodes). {edge_subtitle}",
@@ -1349,13 +1379,13 @@ def main():
         "HIF1A": "#FECACA",
         "Elongin B/C": "#BFDBFE",
         "COP9 (CSN)": "#A7F3D0",
-        "Other community 0 proteins": "#F1F5F9",
+        "Other Community 1 proteins": "#F1F5F9",
     }
     hb = {
         "HIF1A": "#DC2626",
         "Elongin B/C": "#2563EB",
         "COP9 (CSN)": "#059669",
-        "Other community 0 proteins": "#94A3B8",
+        "Other Community 1 proteins": "#94A3B8",
     }
     go(
         induced_or_warn(G_vif, hif_context_nodes(G_vif, vif_c0)),
@@ -1367,7 +1397,7 @@ def main():
         node_group_fn=hif_group,
         group_colors=hc,
         group_borders=hb,
-        group_order=["HIF1A", "COP9 (CSN)", "Elongin B/C", "Other community 0 proteins"],
+        group_order=["HIF1A", "COP9 (CSN)", "Elongin B/C", "Other Community 1 proteins"],
         community_map=vif_prot_comm,
         figsize=(12, 10),
     )

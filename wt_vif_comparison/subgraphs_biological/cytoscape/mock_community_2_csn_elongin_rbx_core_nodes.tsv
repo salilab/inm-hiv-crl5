@@ -1,5 +1,0 @@
-id	label	biological_group	louvain_comm	fill_color	border_color	degree	condition
-CBFB	CBFβ	Other	2	#F1F5F9	#94A3B8	3	Mock
-RUNX1	RUNX1	Other	2	#F1F5F9	#94A3B8	3	Mock
-RUNX2	RUNX2	Other	2	#F1F5F9	#94A3B8	3	Mock
-RUNX3	RUNX3	Other	2	#F1F5F9	#94A3B8	3	Mock
